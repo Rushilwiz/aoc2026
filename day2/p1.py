@@ -3,37 +3,28 @@ import heapq
 import math
 import sys
 
-# Increase recursion depth for DFS/trees
 sys.setrecursionlimit(10**6)
 
+s = 'roygbv'
 
-# Fast input reading
 def input():
   return sys.stdin.readline().strip()
 
-
 def solve():
-  # Example: Read a single integer
-  n = int(input())
+  c = {x:i for i,x in enumerate(s)}
+  n = [c[x] for x in list(input())]
+  l = len(s)
+  d = i = 0
+  
+  for x in n:
+      d += (x - i - 1) % l + 1
+      i = x
 
-  # Example: Read a list of space-separated integers
-  arr = list(map(int, input().split()))
-
-  # --- Core Logic ---
-  result = sum(arr)
-
-  print(result)
-
+  # print(c,n)
+  print(d)
 
 def main():
-  # Uncomment the lines below if the problem has multiple test cases
-  # t = int(input())
-  # for _ in range(t):
-  #     solve()
-
-  # Single test case
   solve()
-
 
 if __name__ == "__main__":
   main()
